@@ -1,0 +1,366 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ---- TodoCard ----
+
+.todo-card {
+  display: flex;
+  align-items: stretch;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: $space-sm;
+  transition: transform 0.12s, border-color 0.12s;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateX(4px);
+    border-color: #444;
+  }
+
+  // left accent bar — colour coded
+  .todo-card__status-bar {
+    width: 4px;
+    flex-shrink: 0;
+  }
+
+  &.todo-card--green .todo-card__status-bar  { background: $color-green; }
+  &.todo-card--yellow .todo-card__status-bar { background: $color-yellow; }
+  &.todo-card--red .todo-card__status-bar    { background: $color-red; }
+  &.todo-card--done .todo-card__status-bar   { background: $color-done; }
+
+  .todo-card__body {
+    padding: $space-md;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-md;
+  }
+
+  .todo-card__title {
+    font-weight: 500;
+
+    &.todo-card__title--done {
+      text-decoration: line-through;
+      color: $color-muted;
+    }
+  }
+
+  .todo-card__meta {
+    display: flex;
+    gap: $space-md;
+    font-size: 0.8rem;
+    color: $color-muted;
+    font-family: $font-display;
+    white-space: nowrap;
+  }
+}
+
+// ---- Forms (Create + Detail share these) ----
+
+.form-page {
+  h1 { margin-bottom: $space-lg; }
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  label {
+    font-family: $font-display;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-muted;
+  }
+
+  input, textarea {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: 3px;
+    color: $color-text;
+    padding: $space-sm $space-md;
+    font-size: 0.95rem;
+    transition: border-color 0.15s;
+
+    &:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    &::placeholder {
+      color: $color-muted;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+// status toggle on create
+.status-toggle {
+  display: flex;
+  gap: $space-sm;
+}
+
+.status-btn {
+  padding: $space-sm $space-md;
+  border: 1px solid $color-border;
+  border-radius: 3px;
+  color: $color-muted;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+
+  &--active {
+    border-color: $color-text;
+    color: $color-text;
+    background: #222;
+  }
+}
+
+// ---- Buttons ----
+
+.btn-primary {
+  align-self: flex-start;
+  background: $color-text;
+  color: $color-bg;
+  padding: $space-sm $space-lg;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.15s;
+
+  &:hover { opacity: 0.85; }
+}
+
+.btn-done {
+  background: $color-green;
+  color: #000;
+  padding: $space-sm $space-lg;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.15s;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:not(:disabled):hover { opacity: 0.8; }
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid $color-red;
+  color: $color-red;
+  padding: $space-sm $space-lg;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  transition: all 0.15s;
+
+  &:hover {
+    background: $color-red;
+    color: #fff;
+  }
+}
+
+.btn-back {
+  font-size: 0.85rem;
+  color: $color-muted;
+  display: inline-block;
+  margin-bottom: $space-lg;
+
+  &:hover { color: $color-text; }
+}
+
+// ---- Detail page specifics ----
+
+.detail-page__meta {
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  margin: $space-md 0 $space-lg;
+}
+
+.detail-badge {
+  font-family: $font-display;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px $space-sm;
+  border-radius: 2px;
+
+  &--pending  { background: #2a2a1a; color: $color-yellow; }
+  &--finished { background: #1a2a1a; color: $color-green; }
+}
+
+.detail-deadline {
+  font-size: 0.85rem;
+  color: $color-muted;
+  font-family: $font-display;
+}
+
+.detail-page__description {
+  color: $color-muted;
+  line-height: 1.8;
+  margin-bottom: $space-xl;
+}
+
+.detail-page__actions {
+  display: flex;
+  gap: $space-md;
+}
+
+.title--done {
+  text-decoration: line-through;
+  color: $color-muted;
+}
+
+// ---- Homepage ----
+
+.home-page__header {
+  display: flex;
+  align-items: baseline;
+  gap: $space-md;
+  margin-bottom: $space-lg;
+
+  .home-page__count {
+    font-family: $font-display;
+    font-size: 0.8rem;
+    color: $color-muted;
+  }
+}
+
+.home-page__filters {
+  display: flex;
+  gap: $space-sm;
+  margin-bottom: $space-lg;
+}
+
+.filter-btn {
+  padding: $space-xs $space-md;
+  border: 1px solid $color-border;
+  border-radius: 2px;
+  color: $color-muted;
+  font-size: 0.8rem;
+  font-family: $font-display;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: all 0.12s;
+
+  &--active {
+    border-color: $color-text;
+    color: $color-text;
+  }
+
+  &:hover:not(.filter-btn--active) {
+    border-color: #444;
+    color: #aaa;
+  }
+}
+
+.home-page__empty {
+  color: $color-muted;
+
+  a { text-decoration: underline; }
+}
+
+// ---- About page ----
+
+.about-page {
+  h1 { margin-bottom: $space-sm; }
+
+  .about-page__tagline {
+    color: $color-muted;
+    margin-bottom: $space-xl;
+    font-size: 1.05rem;
+  }
+
+  .about-page__section {
+    margin-bottom: $space-lg;
+
+    h2 { margin-bottom: $space-sm; }
+
+    ul {
+      li {
+        padding: $space-xs 0;
+        border-bottom: 1px solid $color-border;
+        font-family: $font-display;
+        font-size: 0.9rem;
+
+        &:first-child { border-top: 1px solid $color-border; }
+      }
+    }
+  }
+}
+
+// ---- VueDatePicker overrides ----
+// the default input has an icon on the left with no padding clearance — push text right
+.dp__input {
+  background: $color-surface !important;
+  border: 1px solid $color-border !important;
+  border-radius: 3px !important;
+  color: $color-text !important;
+  font-family: $font-body !important;
+  font-size: 0.95rem !important;
+  padding-left: 36px !important; // clears the calendar icon
+  transition: border-color 0.15s !important;
+
+  &::placeholder {
+    color: $color-muted !important;
+  }
+
+  &:focus {
+    border-color: #555 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+.dp__input_icon {
+  color: $color-muted !important;
+}
+
+.dp__main {
+  font-family: $font-body !important;
+}
+
+// popup calendar dark theme
+.dp__theme_dark,
+.dp__menu {
+  --dp-background-color: #{$color-surface} !important;
+  --dp-text-color: #{$color-text} !important;
+  --dp-hover-color: #2a2a2a !important;
+  --dp-border-color: #{$color-border} !important;
+  --dp-primary-color: #{$color-green} !important;
+  --dp-primary-text-color: #000 !important;
+}
+
+// hover state on calendar days is too dark against the black bg — bump it up
+.dp__cell_inner:hover,
+.dp__date_hover:hover {
+  background: #d2a2dc !important;
+}
+
+.dp__today {
+  border-color: $color-muted !important;
+}
+
+// form validation error messages
+.form-error {
+  font-size: 0.8rem;
+  color: $color-red;
+  font-family: $font-display;
+  margin-top: 2px;
+}
